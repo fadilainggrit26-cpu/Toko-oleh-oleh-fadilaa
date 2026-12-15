@@ -282,11 +282,16 @@
           textWA += `📱 *No. WA:* ${payload.whatsapp}\n`;
           textWA += `📍 *Alamat:* ${payload.alamat}\n\n`;
           textWA += `🛍️ *Daftar Belanja:* \n`;
-          payload.items.forEach((i) => {
+          payload.items.forEach(textWA += `\n💰 *Total Pembayaran: Rp ${payload.total.toLocaleString("id-ID")}*\n\n`;
+          textWA += `🏦 *PEMBAYARAN*\n`;
+          textWA += `Bank BNI: 2031567730\n`;
+          textWA += `Atas Nama: TOKO OLEH OLEH FADILA\n`;
+          textWA += `Silakan kirim bukti transfer. Terima kasih!`;(i) => {
             textWA += `• ${i.nama} (${i.qty}x) = Rp ${(i.harga * i.qty).toLocaleString("id-ID")}\n`;
           });
           textWA += `\n💰 *Total Pembayaran: Rp ${payload.total.toLocaleString("id-ID")}*\n\n`;
-          textWA += `Mohon info nomor rekening dan total ongkirnya. Terima kasih!`;
+          textWA += `BNI 2031567730 10.000. Terima kasih!`;
+          
 
           // Buka WhatsApp Admin di tab baru
           window.open(
